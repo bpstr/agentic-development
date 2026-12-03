@@ -16,7 +16,7 @@ Model names and preview status change frequently. Verify the linked provider cat
 | Provider | Realtime / speech-to-speech | Speech-to-text | Text-to-speech |
 | --- | --- | --- | --- |
 | OpenAI | GPT-Live 1.1 / 1; GPT-Realtime family | GPT-Transcribe, GPT-Live-Transcribe, GPT-Realtime-Whisper and related transcription models | GPT-4o Mini TTS and legacy TTS models |
-| Google | Gemini 3.8 Live; Gemini 3.8 Live Extended Thinking; Gemini 3.5 Live Translate preview | Gemini 3.5 Transcribe; Gemini 3.5 Transcribe Live | Gemini 3.8 Flash TTS; Gemini 3.8 Flash-Lite TTS |
+| Google | Gemini 4 Live (fast and background thinking); Gemini 4 Live Translate; earlier 3.8 Live family | Gemini 3.5 Transcribe; Gemini 3.5 Transcribe Live | Gemini 3.8 Flash TTS; Gemini 3.8 Flash-Lite TTS |
 | xAI | Grok Voice API speech-to-speech; `grok-voice-latest` alias | `grok-voice-transcribe-2.0` | Grok Voice Text-to-Speech API |
 | ElevenLabs | ElevenAgents combines conversational infrastructure with selectable speech models | Scribe v2; Scribe v2 Realtime; Scribe v2 Medical | Eleven v3, Eleven v3 Conversational, Eleven Multilingual v2, Eleven Flash v2.5 |
 | Deepgram | Voice Agent API composes listening, reasoning, and speaking | Flux and Nova families | Flux TTS and Aura families |
@@ -59,3 +59,5 @@ Measure the complete interaction rather than a single advertised model latency. 
 - cost of the complete pipeline, including separate backend model and tool usage.
 
 A voice model is only one part of the experience. See [voice agents](../../../interfaces/voice/voice-agents.md), [voice turn-taking](../../../interfaces/voice/voice-turn-taking.md), and [voice session states](../../../interfaces/voice/voice-session-states.md) for the application-facing behavior.
+
+Gemini 4 Live Translate (`gemini-4-live-translate`, released December 2, 2026) supports speech translation across more than 70 languages. The [translation guide](https://aistudio.google.com/docs/live-api/live-translate) distinguishes the default speaker-voice matching from optional preset voices; voices created through the Voices API are not supported. Translation is not an unrestricted speech-agent tool interface. Test fidelity, interruption, echo handling, and latency for the intended languages.
