@@ -32,7 +32,7 @@ This performs a live request when run. The basic pattern places system instructi
 
 When a client tool is requested, an assistant content block identifies its `id`, `name`, and structured `input`. After execution, return a user content block of type `tool_result` with the matching `tool_use_id`. Include the assistant response in history before its result.
 
-Inspect `stop_reason`: reaching an output limit differs from finishing a turn or requesting a tool. Preserve provider-required thinking and signature blocks without alteration during continuation.
+Inspect `stop_reason`: reaching an output limit differs from finishing a turn or requesting a tool. With [asynchronous client tools](../../tools/provider-tools/anthropic-tools.md#asynchronous-client-tool-results), available from December 9, 2026 on supported models, a turn can end before application work finishes; a later tool result resumes inference. Track open jobs independently. Async tool calls without message threads add no separate provider storage, but threads retain their existing non-ZDR policy, and async tools are not HIPAA eligible under the [current feature contract](https://platform.claude.com/docs/en/agents-and-tools/tool-use/async-tools). Preserve provider-required thinking and signature blocks without alteration during continuation.
 
 Server tools execute through Anthropic's service, while client tools require application execution. Use the selected tool's own reference for versioned definitions, compatible models, and result handling. A model-generated description of success is not an operation receipt.
 

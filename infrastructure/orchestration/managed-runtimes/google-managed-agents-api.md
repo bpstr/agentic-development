@@ -18,3 +18,9 @@ The service does not remove application security responsibilities. Scope network
 Managed Agents API is currently a pre-GA/preview service and Google warns against using sensitive or confidential production data under the preview terms. Verify current launch status and restrictions before adopting it.
 
 See [Agent Platform Runtime](vertex-ai-agent-engine.md) for the separate managed hosting path and [Google Agent Development Kit](../frameworks/google-adk.md) for an application-owned agent framework.
+
+## Gemini API management dashboard
+
+On December 8, 2026, Google added the [Managed Agents Dashboard](https://aistudio.google.com/docs/aistudio-agents#managed-agents-dashboard) in Google AI Studio for Gemini API-deployed agents. It is a project-scoped management interface, distinct from the interactive playground and from the Cloud Agent Platform deployment contract above. Operators can inspect tool calls, interaction status and token counts, edit agent configuration, manage scheduled and webhook triggers, browse or edit workspace files, and inspect egress allowlists and bound credentials.
+
+Treat dashboard edits and manual trigger runs as production configuration changes: record the agent/environment identifiers, review tool and schedule changes, and reconcile them with application-owned configuration. A visible interaction trace is not proof of a committed external mutation. Secrets remain write-only in the dashboard; scope the operator's project permissions accordingly.

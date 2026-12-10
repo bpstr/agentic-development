@@ -34,7 +34,7 @@ Google AI Studio/Gemini API credentials and Vertex AI deployment configuration a
 
 ## Gemini 4 Argon and long decode
 
-The [Gemini 4 Argon model contract](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon) and [migration guide](https://ai.google.dev/gemini-api/docs/generate-content/latest-model) identify `gemini-4-argon` as a stable, multimodal-input, text-output reasoning model. This is **not** the Gemini Live session API. The 1,048,576-token context limit is shared among input, thinking, and output: it is not a promise of one uninterrupted 1M-token HTTP response.
+The [Gemini 4 Argon model contract](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon) and [migration guide](https://ai.google.dev/gemini-api/docs/generate-content/latest-model) describe `gemini-4-argon` as a multimodal-input, text-output reasoning model. Argon was deprecated on December 1, 2026; automatic routing to Carbon begins December 15. Treat the following Argon-specific Generate Content behavior as migration context, not a recommendation for new integrations. See the [deprecation calendar](https://aistudio.google.com/docs/deprecations). This is **not** the Gemini Live session API. The 1,048,576-token context limit is shared among input, thinking, and output: it is not a promise of one uninterrupted 1M-token HTTP response.
 
 For `client.models.generate_content` and `generate_content_stream`, Google's Python `google-genai>=2.30.1` and JavaScript `@google/genai>=2.29.1` can automatically continue long decodes. A single non-streaming request is limited to 32,768 generated tokens; a streaming request is limited to 65,536. For larger outputs, configure a higher `max_output_tokens`, allow continuation, and persist or verify the combined result. Raw REST integrations must explicitly handle continuation tokens, including responses dominated by thinking tokens. Never claim the Interactions API uses the same continuation contract without checking its own documentation.
 
@@ -101,3 +101,17 @@ For SDK calls, the official guide requires **`google-genai>=3.2`** or a compatib
 ## Gemini 4 Carbon long decode
 
 [Gemini 4 Carbon](https://aistudio.google.com/docs/whats-new-gemini-4-carbon) uses `gemini-4-carbon` and defaults to `thinking_level: medium`. Like Argon it has a unified 1M-token context rather than a separate unlimited output allowance. On the **Interactions API**, synchronous output stops at 65,536 tokens; for longer output, set `background=True` and a higher `max_output_tokens`, poll the interaction until terminal, and join text across the returned `model_output` steps. Carbon may consume more internal thinking tokens and take longer than Argon. Treat continuation, storage and retry costs separately and test both interruption and large-result assembly; do not apply Argon's Generate Content continuation procedure to Interactions without checking its contract.
+
+## Mid-conversation configuration updates
+
+The [December 3, 2026 Interactions API preview](https://aistudio.google.com/docs/mid-conversation-instructions) supports a `system_input` step in `v1beta` on Gemini 4 Carbon, Neon and Hydrogen. Append text rules and optionally add or remove custom function definitions without rewriting the existing prefix. For instance, this illustrative input step disables a previously declared write tool:
+
+```json
+{
+  "type":"system_input",
+  "content":[{"type":"text","text":"This workspace is now read-only."}],
+  "removed_tools":[{"type":"function","name":"update_task"}]
+}
+```
+
+Keep the original top-level `tools` list on each request, even with stateless history replay; retain ordered configuration steps instead of removing old definitions from history. Tools newly introduced with `added_tools` must not also be added to that original list. When replacing a schema, remove and add the same name within one step. The feature supports text instructions and custom functions, not dynamic replacement of built-in tools or MCP servers. The application must enforce current permissions regardless of historical model context. This is a different API from Live session context updates. See [context caching](../context-caching.md#gemini-durable-implicit-caching) for the durable-cache implications.
