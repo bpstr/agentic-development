@@ -33,3 +33,9 @@ A marketplace describes installable plugin sources. It is separate from the pack
 The presence of a skill directory does not make Claude-specific hooks, agents, or settings portable to other clients. When sharing a package, review each component against the destination's contract and adapt configuration deliberately.
 
 Validate helper paths and dependencies from the installed package. A plugin that works only because a developer has an undeclared executable or credential available has an incomplete distribution contract.
+
+## Enterprise plugin publishing
+
+Anthropic's [organization Plugins API](https://platform.claude.com/docs/en/manage-claude/plugins-api) became GA on December 14, 2026. It manages enterprise plugin inventory, uploaded versions and served versions independently of local Claude Code installation. Create an organization-owned package with multipart `POST /v1/organizations/plugins` using the `write:plugins` scope; use the documented version operations for subsequent uploads. Treat asynchronous content scans and version activation as separate states, and verify the served version before announcing availability.
+
+The GA request no longer needs `ce-plugins-2026-09-01`; it requires a valid `anthropic-version`. Requests without the beta header receive underscores in `content_scan.reason` (for example `credential_exposure`), while clients sending the old beta header receive hyphenated values. Normalize explicitly during transition and test SDK/CLI upgrades. See the [release notes](https://platform.claude.com/docs/en/release-notes/overview).

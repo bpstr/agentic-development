@@ -34,6 +34,10 @@ Store transcript intervals, OCR regions, frame descriptions, and inferred events
 
 Bedrock accepts videos up to **two hours and less than 2 GB**. Inline Base64 input is limited to **25 MB**, with larger media supplied via S3. This model is available through **cross-Region inference profiles only**: use the supported `us.twelvelabs.pegasus-1-5-v1:0` or `global.twelvelabs.pegasus-1-5-v1:0` rather than the base ID. Verify deployment region and S3 authorization, and ground the generated segments against the original audiovisual timeline. `stopReason` and segmentation-specific error fields require interpretation before treating the output as complete evidence.
 
+## Model-directed video inspection
+
+OpenAI's [video understanding tool](https://developers.openai.com/api/docs/guides/tools-video-understanding), released December 11, 2026 for GPT-6.3 Astra in Responses, lets the model select time windows and sampling rates and revisit a segment with audio or additional frames. With server execution, upload a recording using Files with purpose `user_data`, reference its file ID through an `input_video_reference` item and enable `video_read` with server execution. Alternatively, keep the recording in application storage and fulfill client-executed video-read calls using the documented tool-result contract. Enforce access checks against the referenced asset and bound the requested intervals. Preserve the actual sampled timestamps and verify important events against the original recording; adaptive inspection is not exhaustive frame coverage or a durable searchable index.
+
 ## Test temporal claims
 
 Include silent clips, missing audio tracks, slide-only evidence, rapid transient dialogs, variable frame rate, offset audio, repeated scenes, and incorrect subtitles. Measure event localization and source-reference accuracy, not only summary fluency. “Not observed in sampled frames” is different from “did not occur.” Preserve that distinction in answers and downstream graph relationships.

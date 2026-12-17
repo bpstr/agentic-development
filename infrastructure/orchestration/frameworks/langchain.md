@@ -42,3 +42,9 @@ Configure persistent checkpoints for conversations that must resume, and set exe
 The release adds **beta** `ModelRouterMiddleware` for selecting among explicitly configured model choices and `AutoModeMiddleware` for classifying tool calls. Previously experimental middleware in `langchain-typesafe` is deprecated; configure the built-in `langchain.agents.middleware` classes with an explicit `classifier=` decision model. A classifier label or probability does not authorize tool execution: enforce allowlists, permissions and consequential-action approvals in application services. Test false positive/negative blocks before enabling automatic policy decisions.
 
 **Compatibility:** `langchain` 1.5 and `langchain-core` 1.8 require **Python 3.11 or newer**, dropping 3.10 support. Check project interpreter constraints, client/server stream compatibility, and supported provider integrations before upgrading; see the official [release notes](https://docs.langchain.com/oss/python/releases/changelog).
+
+## On-demand tool discovery and recovery
+
+[LangChain 1.6.0](https://docs.langchain.com/oss/python/releases/changelog), released December 10, 2026, adds beta `ToolSearchMiddleware`: retrieve tool schemas on demand using client-side keyword/embedding search or supported provider-native search. Keep the candidate catalog scoped to the current principal and check authorization again at execution. Evaluate discovery recall, latency and schema-token savings alongside end-to-end task success.
+
+`ModelFallbackMiddleware.fallback_on` can now restrict fallback to selected exception types or a predicate. Avoid retrying non-transient permission failures. Clients created through `MCPAdapter` now have a five-minute request timeout; dropped connections and tool timeouts become error `ToolMessage` values instead of terminating the entire run. Distinguish an unknown outcome from a confirmed failed action before retrying a write.
