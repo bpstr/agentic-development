@@ -90,3 +90,21 @@ The [keep-prefix-unchanged guide](https://developers.openai.com/api/docs/guides/
 ## Reusable prompt object retirement
 
 The OpenAI-hosted `/v1/prompts` endpoint and reusable prompt objects shut down November 30, 2026. Follow the [migration guide](https://developers.openai.com/api/docs/guides/prompting/migrate-from-prompt-object): move the prompt text, variables, roles, and model settings into application-owned, versioned configuration. Reconstruct missing versions from approved exports, source control, or behavioral fixtures rather than continuing to send a legacy prompt ID. Test substitutions, tool contracts, and cache-prefix stability before rolling out the replacement.
+
+## GPT-6.3 Astra and persistent reasoning
+
+The [GPT-6.3 migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) describes the December 11, 2026 release. When migrating Astra from 6.2, remove `reasoning.mode: "pro"`; replace `service_tier: "ultrafast"` with a supported tier such as Fast or the project default. Fixed reasoning effort remains available. Audio input is now supported directly, and recorded-video analysis uses [the video tool](https://developers.openai.com/api/docs/guides/tools-video-understanding), not a realtime video stream.
+
+[Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning) is a Responses beta in which a model can spend up to 24 hours within one task. An illustrative JSON request for an authenticated `POST /v1/responses` is:
+
+```json
+{
+  "model": "gpt-6.3-astra",
+  "input": "Check the proposed release schedule for overlapping maintenance windows; return the conflicts and a verified revision.",
+  "background": true,
+  "tools": [{"type": "clock"}],
+  "reasoning": {"experimental": {"persistent": {"deadline": "24h"}}}
+}
+```
+
+The only documented deadline is `24h`; do not combine this setting with fixed reasoning effort. Persist the response ID, monitor terminal state, handle tool results where required, and cancel through the documented background-response lifecycle if necessary. The deadline is a time ceiling, not a completion guarantee, spending cap, recurring schedule, or durable business-state store. Keep application authorization and artifact verification independent.

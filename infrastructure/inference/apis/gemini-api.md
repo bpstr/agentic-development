@@ -34,7 +34,7 @@ Google AI Studio/Gemini API credentials and Vertex AI deployment configuration a
 
 ## Gemini 4 Argon and long decode
 
-The [Gemini 4 Argon model contract](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon) and [migration guide](https://ai.google.dev/gemini-api/docs/generate-content/latest-model) describe `gemini-4-argon` as a multimodal-input, text-output reasoning model. Argon was deprecated on December 1, 2026; automatic routing to Carbon begins December 15. Treat the following Argon-specific Generate Content behavior as migration context, not a recommendation for new integrations. See the [deprecation calendar](https://aistudio.google.com/docs/deprecations). This is **not** the Gemini Live session API. The 1,048,576-token context limit is shared among input, thinking, and output: it is not a promise of one uninterrupted 1M-token HTTP response.
+The [Gemini 4 Argon model contract](https://ai.google.dev/gemini-api/docs/models/gemini-4-argon) and [migration guide](https://ai.google.dev/gemini-api/docs/generate-content/latest-model) describe `gemini-4-argon` as a multimodal-input, text-output reasoning model. Argon was deprecated on December 1, 2026; existing projects have routed to Carbon since December 15, and new projects cannot invoke Argon. Treat the following Argon-specific Generate Content behavior as migration context, not a recommendation for new integrations. See the [deprecation calendar](https://aistudio.google.com/docs/deprecations). This is **not** the Gemini Live session API. The 1,048,576-token context limit is shared among input, thinking, and output: it is not a promise of one uninterrupted 1M-token HTTP response.
 
 For `client.models.generate_content` and `generate_content_stream`, Google's Python `google-genai>=2.30.1` and JavaScript `@google/genai>=2.29.1` can automatically continue long decodes. A single non-streaming request is limited to 32,768 generated tokens; a streaming request is limited to 65,536. For larger outputs, configure a higher `max_output_tokens`, allow continuation, and persist or verify the combined result. Raw REST integrations must explicitly handle continuation tokens, including responses dominated by thinking tokens. Never claim the Interactions API uses the same continuation contract without checking its own documentation.
 
@@ -76,7 +76,7 @@ A minimal **REST request body** for `POST https://generativelanguage.googleapis.
 
 ```json
 {
-  "model": "gemini-decision-1",
+  "model": "gemini-decision-2",
   "input": "A customer says their account was charged twice.",
   "questions": {
     "billing_issue": {
@@ -96,7 +96,9 @@ A minimal **REST request body** for `POST https://generativelanguage.googleapis.
 }
 ```
 
-For SDK calls, the official guide requires **`google-genai>=3.2`** or a compatible current `@google/genai` release and `v1beta`; the method is `client.decisions.create(model=..., input=..., questions=...)`. `noul` returns a probability in the 0.01–0.99 range; `choice` returns a chosen key, a distribution and confidence; `score` returns a probability-weighted rubric score. Choice keys are sorted alphabetically by the API before inference. Choose an explicit out-of-scope option and threshold uncertainty rather than assuming every input matches a category. This schema is **not** OpenAI Decisions (`questions` array, `predicate`), nor TypeSafe Jev even though the labels are similar. See [typed decision inference](../../models/model-capabilities.md#typed-decision-inference).
+For SDK calls, the official guide requires **`google-genai>=3.2`** or a compatible current `@google/genai` release and `v1beta`; the method is `client.decisions.create(model=..., input=..., questions=...)`. `noul` returns a probability in the full [0, 1] range with Decision 2 (Decision 1 used 0.01–0.99); `choice` returns a chosen key, a distribution and confidence; `score` returns a probability-weighted rubric score. Choice keys are sorted alphabetically by the API before inference. Choose an explicit out-of-scope option and threshold uncertainty rather than assuming every input matches a category. This schema is **not** OpenAI Decisions (`questions` array, `predicate`), nor TypeSafe Jev even though the labels are similar. See [typed decision inference](../../models/model-capabilities.md#typed-decision-inference).
+
+On December 15, 2026, Gemini Decision 2 was introduced alongside Decision 1. The updated [calibration and migration guide](https://aistudio.google.com/docs/decisions-api#calibration-migration) changes not only probability bounds but also score confidence: Decision 2 measures concentration around the score rather than simply the largest level probability. Remove old parser bounds; use the distribution directly if you need the most probable level. Refit thresholds using labeled traffic and the production question-batch shape, since packing can introduce small numeric changes even though questions cannot attend to one another. The example above now selects Decision 2.
 
 ## Gemini 4 Carbon long decode
 
