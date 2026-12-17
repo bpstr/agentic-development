@@ -33,3 +33,9 @@ print(index.query(
 Artificial vectors demonstrate the storage/query contract. Select the namespace server-side from authenticated scope and preserve source text separately when it is not stored in metadata. Confirm write visibility before asserting immediate read-after-write behavior.
 
 This is a documented API example, not an executed service test; running it uses the configured hosted account. Size, regions, limits, and pricing should be checked in Pinecone's current documentation for the intended deployment.
+
+## PostgreSQL integration and agent-facing retrieval
+
+The [December 15, 2026 changelog](https://docs.pinecone.io/release-notes/2026) documents MCP access to `pg_pinecone` via a PostgreSQL MCP server. A read-only database role can invoke a scoped wrapper for remote search without receiving the Pinecone key. This is a PostgreSQL-to-retrieval adapter rather than permission for arbitrary queries or ingestion; restrict the wrapper, database privileges and namespace selection to the caller's scope.
+
+In `pg_pinecone` v0.15.0, errors carry class-specific SQLSTATE codes instead of the generic `XX000`, and remediation text is a separate SQL hint. Update exception matching to the documented codes rather than parsing the entire human-readable message. The hosted vector SDK example above is unaffected.

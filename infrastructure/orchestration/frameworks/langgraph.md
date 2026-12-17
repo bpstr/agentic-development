@@ -55,3 +55,5 @@ print(result["messages"][-1].content)
 `MessagesState` merges message updates rather than replacing the complete history. The tool-call ID connects each observation to the model's request. The recursion limit bounds graph steps; it is not a cost ceiling.
 
 This compiled graph has no durable checkpoint store. Add a persistent checkpointer and stable thread identity when resumption matters. Keep external side effects idempotent because a recovered node may repeat work. A graph defines execution structure; it does not validate business outcomes by itself.
+
+[LangGraph 1.3.0](https://docs.langchain.com/oss/python/releases/changelog) (December 8, 2026) requires Python 3.11 or later, dropping 3.10 support. Upgrade the interpreter and resolve compatible graph/checkpointer dependencies before installing it; replay representative persisted threads and test interrupt/resume behavior before deploying the upgrade.

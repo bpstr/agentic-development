@@ -41,3 +41,5 @@ The decorator exposes a schema from the function signature. The runner handles m
 Use async runner methods inside async services rather than nesting synchronous event loops. Configure session storage when history must persist; separately store business records and operation receipts. Guardrails complement deterministic authorization, but cannot grant users permissions they do not have.
 
 Review tracing configuration and captured data, cap run duration and turns, and propagate cancellation to your tools. Moving a loop into the SDK changes the code you maintain; it does not eliminate model inference or network time.
+
+OpenAI's visual Agent Builder shut down November 30, 2026. The [Agent Builder migration guide](https://developers.openai.com/api/docs/guides/agent-builder/migrate-from-agent-builder) recommends the Agents SDK for application-owned orchestration or ChatGPT Workspace Agents for workspace use cases. Rebuild node transitions, tool contracts, approvals, and state handling from retained workflow definitions, then verify the same acceptance cases. The retirement does not discontinue the Agents SDK or the managed Agents API.

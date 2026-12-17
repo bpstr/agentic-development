@@ -7,6 +7,7 @@ Meta AI is a model provider as well as the supplier of several agent products. T
 ## Model, API, and application boundaries
 
 - **Muse Spark** is the reasoning and multimodal model family. The developer catalog checked on September 23, 2026 lists `muse-spark-1.3`, alongside earlier versions. The documented context window is 1,048,576 tokens; input acceptance and output limits still need checking for the selected model and endpoint.
+- **Muse Ember** is the smaller execution model for repeated tool-heavy, classification and delegated tasks. The [current model guide](https://dev.meta.ai/docs/muse-ember) recommends `muse-ember-1.1`, with multimodal inputs and text output, a 1,048,576-token context and no long-context rate surcharge. Pair it with a stronger planning model where evaluation supports the split.
 - **Meta Model API** is hosted inference. Its [integration guide](../../inference/apis/meta-model-api.md) covers authentication, request formats, tools, reasoning continuity, and data tiers.
 - **Muse Code** is an executing coding agent for terminal and automation workflows. Its [coding-agent guide](../../../development/coding-agents/tools/muse-code.md) covers repository tools, permissions, extensions, and recovery.
 - **Muse desktop** is a client for the personal-agent product, including a permissioned Mac integration. Its [desktop guide](../../../interfaces/desktop/apps/muse-desktop.md) explains the distinction between the local client, local application access, and cloud execution.
