@@ -1,8 +1,8 @@
 # OpenAI GPT-Live and realtime voice
 
-Official documentation: [OpenAI model catalog](https://developers.openai.com/api/docs/models), [GPT-Live 1](https://developers.openai.com/api/docs/models/gpt-live-1), [getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live), [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation), and the [Realtime API guide](https://developers.openai.com/api/docs/guides/realtime).
+Official documentation: [OpenAI model catalog](https://developers.openai.com/api/docs/models), [GPT-Live 1.2](https://developers.openai.com/api/docs/models/gpt-live-1.2), [getting started with GPT-Live](https://developers.openai.com/api/docs/guides/live), [delegation and tools](https://developers.openai.com/api/docs/guides/live-delegation), and the [Realtime API guide](https://developers.openai.com/api/docs/guides/realtime).
 
-OpenAI exposes more than one voice architecture. **GPT-Live 1 and 1.1** are full-duplex voice models that can keep a spoken conversation active while delegating reasoning and tool work to a backend. The **GPT-Realtime** family instead performs realtime audio interaction and tool selection within the realtime model/session architecture. Separate transcription and text-to-speech models are also listed in the model catalog.
+OpenAI exposes more than one voice architecture. **GPT-Live 1, 1.1 and 1.2** are full-duplex voice models that can keep a spoken conversation active while delegating reasoning and tool work to a backend. The **GPT-Realtime** family instead performs realtime audio interaction and tool selection within the realtime model/session architecture. Separate transcription and text-to-speech models are also listed in the model catalog.
 
 Do not treat those surfaces as interchangeable merely because they all accept audio. Choose according to who should own reasoning, tool execution, turn-taking, and the spoken conversation.
 
@@ -17,7 +17,7 @@ Two delegation modes divide the integration differently:
 
 In both modes, permissions, confirmations, private function execution, and durable business records remain application responsibilities.
 
-The current [Live quickstart](https://developers.openai.com/api/docs/guides/live) uses `gpt-live-1.1`, released November 19, 2026, for improved multilingual pronunciation, accent consistency, and transcription. For browser microphone and playback, OpenAI documents WebRTC and recommends keeping project API credentials on a trusted server.
+The [Live quickstart](https://developers.openai.com/api/docs/guides/live) documents `gpt-live-1.2` (December 18, 2026), which adds live video to the conversational surface. Version 1.1 introduced multilingual improvements. The December 18 [API changelog](https://developers.openai.com/api/docs/changelog) also introduces ten built-in voices, startup `session.speech_eagerness` (`low` for later replies, `high` for earlier replies), and optional latest-turn audio alongside the transcript for Responses delegation (`session.delegation.responses.include_input_audio: true`). Forwarding raw audio changes the backend data and cost boundary; check model compatibility and consent. For browser microphone and playback, OpenAI documents WebRTC and recommends keeping project API credentials on a trusted server.
 
 A backend completion does not mean its result was spoken or heard. Persist the backend outcome independently and keep enough identifiers to correlate the voice turn, delegation, tool execution, and final application record.
 
@@ -29,7 +29,9 @@ See [voice models](../voice-models.md), [speech-to-text](../speech-to-text.md), 
 
 ## Images, camera frames, and video are different surfaces
 
-The [GPT-Live delegation guide](https://developers.openai.com/api/docs/guides/live-delegation) states that the Live conversational model does not accept image input directly. Send images to a vision-capable backend and return its findings to the voice conversation. Responses delegation supports backend image items through `response.item.create`, followed by `response.create` when the backend turn is ready; client delegation lets an application own that vision workflow instead. Do not put image content in `session.input` and assume the audio frontend can see it.
+GPT-Live 1.2 accepts native live video (input only) alongside speech. Set `session.model` to `gpt-live-1.2`, and negotiate the video track in the same WebRTC connection as audio. The [WebRTC guide](https://developers.openai.com/api/docs/guides/voice-webrtc?voice-api=realtime) shows adding a send-only video transceiver before creating the offer; callers can enable and disable the camera without replacing the session. The provider samples and resizes frames, so brief motion and small text may be missed. Published session rates are $0.05/min active audio, $0.07/min active video, and $0.02/min standby; backend usage is separate. This does not imply support for arbitrary image items in the Live input schema.
+
+Earlier Live 1 and 1.1 do not accept native camera video. Send images to a vision-capable backend and return its findings to the voice conversation. Responses delegation supports backend image items through `response.item.create`, followed by `response.create` when the backend turn is ready; client delegation lets an application own that vision workflow instead. Do not put image content in `session.input` and assume the audio frontend can see it.
 
 [GPT-Realtime-2](https://developers.openai.com/api/docs/models/gpt-realtime-2) is different: its catalog lists text, audio, and image input, but explicitly lists video as unsupported. The [Realtime conversation guide](https://developers.openai.com/api/docs/guides/realtime-conversations) documents image input. Applications can sample a camera into image conversation items while handling audio; that does not turn the endpoint into a native video-stream API or establish that every camera frame was analyzed.
 

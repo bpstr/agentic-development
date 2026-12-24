@@ -58,7 +58,7 @@ This invokes a hosted model and can incur charges. The polling deadline is not a
 
 ## Sampling and interpretation
 
-The video documentation distinguishes static frame sampling from model-dependent agentic processing that explores selected parts of the timeline. Their controls and costs differ. Check support in the selected model/API instead of copying a processing option across endpoints.
+The video documentation distinguishes static frame sampling from model-dependent agentic processing that explores selected parts of the timeline. Since December 18, 2026, [Gemini Helium](https://aistudio.google.com/docs/whats-new-gemini-helium) supports automatic routing (`processing: "auto"` in Interactions; `media_processing="AUTO"` in Generate Content), the default in supported SDK versions. Short clips use static processing, long clips use agentic processing. Set static explicitly for fixed 1 FPS sampling, or preserve processing call/result steps in stateless agentic workflows. Its PDF default is rendered page images only; explicitly request both `page_image` and `page_text` in `content_layers` if the pipeline depends on extracted text as well. Text extraction incurs token charges. Their controls and costs differ. Check support in the selected model/API instead of copying a processing option across endpoints.
 
 Image input can support visible-text extraction and visual questions; audio input can support transcription and acoustic questions. Neither a plausible visual answer nor a speaker label is ground truth. Validate important text, values, and timestamps against the original asset.
 

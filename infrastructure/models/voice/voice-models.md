@@ -15,8 +15,8 @@ Model names and preview status change frequently. Verify the linked provider cat
 
 | Provider | Realtime / speech-to-speech | Speech-to-text | Text-to-speech |
 | --- | --- | --- | --- |
-| OpenAI | GPT-Live 1.1 / 1; GPT-Realtime family | GPT-Transcribe, GPT-Live-Transcribe, GPT-Realtime-Whisper and related transcription models | GPT-4o Mini TTS and legacy TTS models |
-| Google | Gemini 4 Live (fast and background thinking); Gemini 4 Live Translate; earlier 3.8 Live family | Gemini 3.5 Transcribe; Gemini 3.5 Transcribe Live | Gemini 3.8 Flash TTS; Gemini 3.8 Flash-Lite TTS |
+| OpenAI | GPT-Live 1.2 / 1.1 / 1; GPT-Realtime family | GPT-Transcribe, GPT-Live-Transcribe, GPT-Realtime-Whisper and related transcription models | GPT-4o Mini TTS and legacy TTS models |
+| Google | Gemini Live 1; Gemini Live Duplex 1 (v1beta); Gemini 4 Live and Translate | Gemini 3.5 Transcribe; Gemini 3.5 Transcribe Live | Gemini 3.8 Flash TTS; Gemini 3.8 Flash-Lite TTS |
 | xAI | Grok Voice API speech-to-speech; `grok-voice-latest` alias | `grok-voice-transcribe-2.0` | Grok Voice Text-to-Speech API |
 | ElevenLabs | ElevenAgents combines conversational infrastructure with selectable speech models | Scribe v2; Scribe v2 Realtime; Scribe v2 Medical | Eleven v3, Eleven v3 Conversational, Eleven Multilingual v2, Eleven Flash v2.5 |
 | Deepgram | Voice Agent API composes listening, reasoning, and speaking | Flux and Nova families | Flux TTS and Aura families |
@@ -33,7 +33,7 @@ A video-capable product, a video-file inference API, a realtime image-input sess
 | Surface | Verified audiovisual boundary | Integration consequence |
 | --- | --- | --- |
 | [Gemini Live](providers/gemini-live.md#camera-and-voice-in-the-same-session) | Audio and sampled image frames enter one bidirectional live session. | Implement capture, sampling, interruption, and session recovery; this is not video generation. |
-| [OpenAI GPT-Realtime-2 and GPT-Live](providers/openai-live.md#images-camera-frames-and-video-are-different-surfaces) | Realtime accepts images alongside audio, while GPT-Live delegates vision to a backend. | Frame-to-image adapters and backend vision have different state and cost boundaries. |
+| [OpenAI GPT-Realtime-2 and GPT-Live](providers/openai-live.md#images-camera-frames-and-video-are-different-surfaces) | GPT-Live 1.2 accepts native live video over WebRTC; earlier Live versions require backend vision. Realtime-2 accepts images alongside audio, not native video. | Native video, frame-to-image adapters and backend vision have distinct state, sampling and cost boundaries. |
 | [Qwen Omni Realtime / Qwen-Live-Harness](https://github.com/QwenLM/Qwen-Live-Harness) | The official open-source harness supports microphone/camera interaction with the hosted Qwen3.8 Omni Flash Realtime API. | Distinguish open-source harness code from the hosted model's weight availability and service terms. |
 | [MiniCPM-o 4.5](https://github.com/OpenBMB/MiniCPM-V) | Open-weight audiovisual model with full-duplex streaming support and an [official self-hosted demo](https://github.com/OpenBMB/MiniCPM-o-Demo). | Validate the exact checkpoint license, serving code, hardware requirements, and achievable latency. MiniCPM-V and MiniCPM-o are not the same model surface. |
 

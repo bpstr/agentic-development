@@ -39,3 +39,9 @@ This is a documented API example, not an executed service test; running it uses 
 The [December 15, 2026 changelog](https://docs.pinecone.io/release-notes/2026) documents MCP access to `pg_pinecone` via a PostgreSQL MCP server. A read-only database role can invoke a scoped wrapper for remote search without receiving the Pinecone key. This is a PostgreSQL-to-retrieval adapter rather than permission for arbitrary queries or ingestion; restrict the wrapper, database privileges and namespace selection to the caller's scope.
 
 In `pg_pinecone` v0.15.0, errors carry class-specific SQLSTATE codes instead of the generic `XX000`, and remediation text is a separate SQL hint. Update exception matching to the documented codes rather than parsing the entire human-readable message. The hosted vector SDK example above is unaffected.
+
+## Document ranking fusion and Python SDK migration
+
+The [December 18, 2026 changelog](https://docs.pinecone.io/release-notes/2026) adds server-side reciprocal rank fusion for document indexes via a `fusion` block over multiple `score_by` clauses. Aliases allow individual weights and windows. Billing and per-namespace query limits count each clause, not merely the outer request. This is a document-index ranking surface; do not copy it into the vector-query example above. Compare each component ranking and fused retrieval against relevance fixtures before replacing application-owned fusion.
+
+Python SDK 11.1.0 replaces `orjson` with `msgspec` because of unresolved security advisories. Upgrade and remove the old dependency if unused elsewhere. Invalid raw dictionary `score_by` clauses now fail server-side with `ApiError` / `INVALID_ARGUMENT`, rather than the previous local `PineconeValueError`. Catch the documented common `PineconeError` where both cases must be handled.
