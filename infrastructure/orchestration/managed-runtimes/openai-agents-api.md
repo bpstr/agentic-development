@@ -180,6 +180,14 @@ print(destination)
 
 Published artifacts survive sandbox expiration, but retain your own copy before deleting the session. Self-hosted environment files are retrieved through your infrastructure, not this artifact publication mechanism. A report is still a claim to review; a code-producing workflow additionally needs a patch, independent checks, and separately authorized publication. [Files and artifacts](https://developers.openai.com/api/docs/guides/agents-api/environments/files)
 
+## Prepared environments, document skills, and service tiers
+
+Since October 9, 2026, the [pre-warmed sandbox API](https://developers.openai.com/api/docs/guides/agents-api/environments/prewarmed) allows applications to create an OpenAI-hosted environment via `POST /v1/agents/environments`, perform setup, then attach its ID to a new agent session. Wait for `ready` (or consume the documented webhook). **Pre-warming is free before attachment**, but unused environments expire after **five minutes**; attachment begins normal container billing. Handle lost creation responses through `Idempotency-Key`, and verify project identity, expiry, and workspace sharing; a pre-warmed sandbox is not durable storage.
+
+The Agents API added **Ultrafast** support October 16, 2026. Set `agent.service_tier: "ultrafast"` for a supported model, **not** the top-level `service_tier` field used by the Responses API. Check [Ultrafast model support and residency](https://developers.openai.com/api/docs/guides/ultrafast-mode) along with separate rate limits and pricing. This accelerates model output, not external tools, network I/O, or sandbox setup.
+
+OpenAI-hosted Agents API sandboxes now include the Artifact SDK and skills for editing/creating spreadsheets, presentations, and Word documents. These are environment capabilities, not native model output types. Export finished artifacts, inspect their actual contents, and preserve approval/verification gates before publication.
+
 ## Costs and production boundaries
 
 Developer API billing is separate from ChatGPT subscriptions: model usage, tools, and applicable execution charges matter. On September 21, 2026, standard short-context `gpt-6-astra` pricing is $10 per million input tokens, $1 cached input, and $50 output; other context, cache-write, or speed tiers differ. A hypothetical run totaling 200,000 uncached input and 20,000 output tokens across all requests costs $3 for those tokens, before execution and tools. This is arithmetic, not a task benchmark. [API pricing](https://developers.openai.com/api/docs/pricing)
@@ -187,3 +195,9 @@ Developer API billing is separate from ChatGPT subscriptions: model usage, tools
 The API overview points to standard container billing. The rate card lists, for example, $0.03 for 1 GB or $0.12 for 4 GB per 20-minute container session, with eligible per-minute billing and a five-minute minimum. Verify the applicable environment configuration rather than quoting a universal price per run. [Billing boundary](https://developers.openai.com/api/docs/guides/agents-api/overview)
 
 Bound concurrency, wall time, attempts, and authorized spending in your application; do not invent a provider budget field or assume cancellation prevents all in-flight charges. Keep secrets and production systems outside the sandbox, record denied checks honestly, export outputs, and review current retention/residency restrictions. Test the [cloud failure scenarios](../../../development/coding-agents/cloud-coding-agents.md#failure-scenarios-to-exercise) before allowing unattended writes.
+
+## Evaluated outcomes and model migration
+
+The [December 14, 2026 API changelog](https://developers.openai.com/api/docs/changelog?mw_entry=2026-09-10-f35b72a1a7114c5e) adds evaluated outcomes to the Agents API public beta. Submit an `agent.session.input.set_outcome` event through the session events endpoint, supplying acceptance criteria in `outcome.input`. With `outcome.max_iterations: 2`, a first evaluator verdict of `needs_revision` permits one revision followed by another evaluation. Treat this as a bounded evaluator–optimizer loop, not an independent authorization or proof that an external operation succeeded. Keep durable artifact and tool receipts, independent acceptance checks and application-owned budgets.
+
+For GPT-6.3 Astra, the [migration guide](https://developers.openai.com/api/docs/guides/latest-model?model=gpt-6.3-astra) requires changing an existing Ultrafast configuration at the same time as the model: for a saved agent set `service_tier` to `fast` or `auto`; for an active session use `agent.service_tier` with `fast` or null. Saved-agent changes apply to new sessions. Omission retains the incompatible setting. Responses persistent reasoning is a separate API contract; do not assume the same request field works in a managed session.

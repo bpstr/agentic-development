@@ -122,10 +122,12 @@ For streaming, assemble arguments until a tool call is complete before validatin
 
 ## Standard versus Contributor
 
-The [pricing page](https://dev.meta.ai/docs/pricing-rate-limits), checked September 23, 2026, lists these USD rates per million tokens:
+The [pricing page](https://dev.meta.ai/docs/pricing-rate-limits), checked December 10, 2026, lists these USD rates per million tokens:
 
 - **Standard `muse-spark-1.3`:** input $1.25; cached input $0.15; output $4.25. Prompts and completions are not used for training.
 - **Contributor `muse-spark-1.3-contributor`:** input $0.10; cached input $0.002; output $0.20. Prompts and completions may be used for training.
+
+**Muse Ember 1.1** (`muse-ember-1.1`) is Standard-only, with published rates of $0.07 input, $0.002 cached input and $0.35 output per million tokens. Unlike Ember 1.0, it has no higher rate above 200K input tokens. Muse Wonder is also Standard-only. Do not construct Contributor IDs for either family. See [Muse Ember](https://dev.meta.ai/docs/muse-ember) for supported endpoints and reasoning controls.
 
 Tool charges and quotas are separate considerations. Rate limits are team-scoped; adding API keys does not establish independent capacity. Training permission and retention are different questions.
 
